@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhonePe - UPI Payments, Investments, Insurance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="https://logolook.net/wp-content/uploads/2022/11/PhonePe-Logo.png" alt="PhonePe Logo" style="height: 40px; margin-top: 8px;">
+        </div>
+        <nav class="nav-links">
+            <a href="#" onclick="showToast('Navigating to Business Solutions')">Business Solutions</a>
+            <a href="#" onclick="showToast('Navigating to Press')">Press</a>
+            <a href="#" onclick="showToast('Navigating to Careers')">Careers</a>
+            <a href="#" onclick="showToast('Navigating to About Us')">About Us</a>
+            <a href="#" onclick="showToast('Navigating to Blog')">Blog</a>
+            <a href="#" onclick="showToast('Navigating to Contact Us')">Contact Us</a>
+            <a href="#" onclick="showToast('Navigating to Trust & Safety')">Trust & Safety</a>
+        </nav>
+        <button class="download-btn" onclick="openModal('downloadModal')">Download App</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Insurance changes<br><span class="highlight">everything!</span></h1>
+                <p>Buy life, auto & health insurance starting at ₹1/day. Fast processing, transparent policies, and immediate coverage.</p>
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="openModal('getStartedModal')">Get Started</button>
+                    <button class="secondary-btn" onclick="scrollToFeatures()">Explore Products</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-mockup">
+                    <div class="notch"></div>
+                    <div class="phone-screen" style="background-image: url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); background-size: cover; background-position: center;">
+                        <div class="screen-overlay">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <p>Premium Insurance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="featuresArea" class="features">
+            <h2>Our Core Products</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showToast('Opening UPI Payments window')">
+                    <div class="icon-circle"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                    <h3>UPI Payments</h3>
+                    <p>Send and receive money easily and securely via UPI. Instant transfers to any bank account.</p>
+                    <span class="card-link">Try Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+                <div class="feature-card" onclick="showToast('Opening Mobile Recharge window')">
+                    <div class="icon-circle"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Mobile Recharge</h3>
+                    <p>Recharge your prepaid & postpaid numbers instantly. Get exciting cashback offers.</p>
+                    <span class="card-link">Try Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+                <div class="feature-card" onclick="showToast('Opening Bill Payments window')">
+                    <div class="icon-circle"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Bill Payments</h3>
+                    <p>Pay electricity, DTH, water & broadband bills without any hassle or late fees.</p>
+                    <span class="card-link">Try Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+                <div class="feature-card" onclick="showToast('Opening Insurance window')">
+                    <div class="icon-circle"><i class="fa-solid fa-shield-cat"></i></div>
+                    <h3>Insurance</h3>
+                    <p>Protect what matters to you. Comprehensive plans with quick and easy claim settlement.</p>
+                    <span class="card-link">Try Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('downloadModal')">&times;</span>
+            <h2>Download PhonePe App</h2>
+            <p>Scan the QR code to download the app on your phone.</p>
+            <div class="qr-code">
+                <i class="fa-solid fa-qrcode" style="font-size: 100px; color: #5f259f; margin: 20px 0;"></i>
+            </div>
+            <p>Available on iOS and Android</p>
+        </div>
+    </div>
+
+    <div id="getStartedModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('getStartedModal')">&times;</span>
+            <h2>Get Started with Insurance</h2>
+            <form onsubmit="handleFormSubmit(event, 'getStartedModal')">
+                <input type="text" placeholder="Enter Full Name" required class="form-input">
+                <input type="tel" placeholder="Enter Mobile Number" required class="form-input" pattern="[0-9]{10}">
+                <button type="submit" class="primary-btn" style="width: 100%; margin-top: 15px;">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Action performed successfully!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
